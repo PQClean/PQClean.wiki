@@ -73,13 +73,13 @@ then all tests will be run but only on the affected schemes.
 
 ### C checks
 
-- **api\_h**: Checks that the `api.h` file for each implementation is self-contained and does not include any dependencies via `#include`.
-- **char**: Checks that each implementation does not make unqualified use of the `char` type; signed and unsigned use is fine, but char on its own can be ambiguous.
-- **dynamic\_memory**: Checks that each implementation does not use dynamic memory functions (malloc, free, realloc, calloc).
-- **format**: Uses [astyle](http://astyle.sourceforge.net) to check that every .c and .h file in each implementation meets the project's C formatting requirements as specified in the `.astylerc` file.
-- **linter**: Uses [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) to check that each implementation passes the C linter requirements specified in the `.clang-tidy` file.
-- **preprocessor**: Checks that every .c and .h file in each implementation does not use preprocessor conditionals (`#if`, `#ifdef`, `#ifndef`).  Note that header guards (`#ifndef` on the first line of a .h file) are permitted.
-- **symbol\_namespace**: Checks that the symbols exported in the library generated for each implementation are all properly namespaced (i.e., start with `PQCLEAN_SCHEME_IMPLEMENTATION_` for the current scheme and implementation).
+- **api\_h**: Checks that the `api.h` file for each implementation is self-contained and does not include any dependencies via `#include`.  *Rationale: make it simple to include api.h in other C code without a chain of header files.*
+- **char**: Checks that each implementation does not make unqualified use of the `char` type.  *Rationale: signed and unsigned use is fine, but char on its own can be ambiguous.*
+- **dynamic\_memory**: Checks that each implementation does not use dynamic memory functions (malloc, free, realloc, calloc).  *Rationale: dynamic memory functions not available on all platforms.*
+- **format**: Uses [astyle](http://astyle.sourceforge.net) to check that every .c and .h file in each implementation meets the project's C formatting requirements as specified in the `.astylerc` file. *Rationale: consistent formatting makes code easier to read.*
+- **linter**: Uses [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) to check that each implementation passes the C linter requirements specified in the `.clang-tidy` file.  *Rationale: can catch certain classes of errors.*
+- **preprocessor**: Checks that every .c and .h file in each implementation does not use preprocessor conditionals (`#if`, `#ifdef`, `#ifndef`).  Note that header guards (`#ifndef` on the first line of a .h file) are permitted. *Rationale: "clean" code can be harder to read if there are complex preprocessor macros.*
+- **symbol\_namespace**: Checks that the symbols exported in the library generated for each implementation are all properly namespaced (i.e., start with `PQCLEAN_SCHEME_IMPLEMENTATION_` for the current scheme and implementation).  *Rationale: PQClean implementations should be in their own namespace to avoid colliding with other programs' symbols.*
 
 ### Miscellaneous checks
 
