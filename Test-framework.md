@@ -6,6 +6,13 @@ The test framework is written in Python and relies on the [nose](https://pythont
 
 Before running the tests, please ensure all required Python packages are installed (`pip3 install -r requirements.txt`).
 
+### Used compilers
+
+You do not need these exact versions to run the tests, but we run tests with:
+
+* GCC 9.1
+* Clang 7
+
 ## Running a single test
 
 You can run a test individually, for example:
