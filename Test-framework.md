@@ -13,6 +13,8 @@ You do not need these exact versions to run the tests, but we run tests with:
 * GCC 8
 * Clang 7
 
+Different compiler versions may give different warnings.
+
 ## Running a single test
 
 You can run a test individually, for example:
