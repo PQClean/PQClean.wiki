@@ -10,7 +10,7 @@ Before running the tests, please ensure all required Python packages are install
 
 You do not need these exact versions to run the tests, but we run tests with:
 
-* GCC 9.1
+* GCC 8
 * Clang 7
 
 ## Running a single test
