@@ -2,7 +2,7 @@ PQClean has an extensive automated test framework which performs a variety of qu
 
 ## Dependencies
 
-The test framework is written in Python and relies on the [nose](https://pythontesting.net/framework/nose/nose-introduction/) testing framework.  
+The test framework is written in Python and relies on the [pytest](https://pytest.org) testing framework.  
 
 Before running the tests, please ensure all required Python packages are installed (`pip3 install -r requirements.txt`).
 
@@ -10,10 +10,12 @@ Before running the tests, please ensure all required Python packages are install
 
 You do not need these exact versions to run the tests, but we run tests with:
 
-* GCC 8
-* Clang 7
+* GCC 9
+* Clang 9
 
-Different compiler versions may give different warnings.
+As available on Debian Buster. The powerpc tests are run on an image based on Debian Sid, so they may run different versions.
+
+Different compiler versions or versions of tools, like `clang-tidy`, may give different warnings.
 
 ## Running a single test
 
@@ -21,7 +23,7 @@ You can run a test individually, for example:
 
 ```bash
 cd test
-python3 test_functest.py --rednose --verbose
+python3 test_functest.py 
 ```
 
 This will run that test for all schemes.  To filter tests by scheme, see the filtering section below.
@@ -32,11 +34,23 @@ Use the following command to run all tests:
 
 ```bash
 cd test
-python3 -m nose --rednose --verbose
+pytest
+# or
+python3 -m pytest
 ```
 
 ### Filtering tests
 
+#### Using pytest
+
+You can use pytest's own filtering functionality using expressions as the following:
+
+```sh
+cd test
+pytest -k "kyber512 and avx2"
+```
+
+#### The PQClean environment variable filters
 By default, the test framework will run all tests for all schemes.  The following environment variables can be used to control which tests and schemes are tested:
 
 - `PQCLEAN_ONLY_TESTS`: Run only the tests specified.  Format: comma-separated list of test names, omitting the `test_` prefix.
@@ -52,7 +66,7 @@ For example, the following configuration runs only two tests on all schemes exce
 cd test
 PQCLEAN_ONLY_TESTS=compile_lib,functest \
     PQCLEAN_SKIP_SCHEMES=kyber768 \
-    python3 -m nose --rednose --verbose
+    pytest
 ```
 
 The environment variable `PQCLEAN_ONLY_DIFF` has the following effect:
